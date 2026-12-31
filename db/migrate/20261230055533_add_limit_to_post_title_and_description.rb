@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class AddLimitToPostTitleAndDescription < ActiveRecord::Migration[8.0]
   def up
     change_column :posts, :title, :string, limit: 125
