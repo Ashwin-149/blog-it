@@ -10,14 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_29_110822) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_30_071351) do
   create_table "posts", force: :cascade do |t|
-    t.string "title", null: false
-    t.text "description", null: false
+    t.string "title", limit: 125
+    t.text "description", limit: 10000
     t.integer "upvotes", default: 0, null: false
     t.integer "downvotes", default: 0, null: false
     t.boolean "is_bloggable", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.check_constraint "length(description) <= 10000", name: "posts_description_length_check"
+    t.check_constraint "length(title) <= 125", name: "posts_title_length_check"
   end
 end

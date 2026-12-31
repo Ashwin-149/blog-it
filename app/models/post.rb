@@ -1,3 +1,10 @@
 class Post < ApplicationRecord
-  validates :title, :description, :upvotes, :downvotes, presence: true
+  MAX_TITLE_LENGTH = 125
+  MAX_DESCRIPTION_LENGTH = 10000
+
+  validates :title, presence: true, length: { maximum: MAX_TITLE_LENGTH }
+  validates :description, presence: true, length: { maximum: MAX_DESCRIPTION_LENGTH }
+  validates :upvotes, presence: true
+  validates :downvotes, presence: true
+  validates :is_bloggable, inclusion: { in: [ true, false ] }
 end
