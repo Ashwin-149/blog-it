@@ -2,6 +2,7 @@ import React from "react";
 
 import postsApi from "apis/posts";
 import Sidebar from "components/commons/Sidebar";
+import logger from "js-logger";
 import { Typography } from "neetoui";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";
@@ -14,7 +15,7 @@ const Create = () => {
 
   const handleSubmit = async values => {
     try {
-      await postsApi.create({ post: values });
+      await postsApi.create(values);
       history.push("/home");
     } catch (error) {
       logger.error(error);
