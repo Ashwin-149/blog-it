@@ -1,12 +1,15 @@
 import React from "react";
 
-import { Typography } from "@bigbinary/neetoui";
-
-import { formatDate } from "../../../utils/date";
+import { Typography } from "neetoui";
+import { formatDate } from "utils/date";
 
 const Item = ({ title, description, created_at: createdAt }) => (
   <article className="border-b border-gray-200 py-6">
-    <Typography className="mb-2 text-lg font-semibold text-gray-900" style="h3">
+    <Typography
+      className="mb-2 text-2xl text-gray-900"
+      style="h2"
+      weight="semibold"
+    >
       {title}
     </Typography>
     <Typography

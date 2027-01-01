@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
 
-import { NoData, Spinner, Typography } from "@bigbinary/neetoui";
+import postsApi from "apis/posts";
+import Sidebar from "components/commons/Sidebar";
+import { NoData, Spinner, Typography } from "neetoui";
 import { either, isEmpty, isNil } from "ramda";
+import { useTranslation } from "react-i18next";
 
 import Item from "./Item";
 
-import postsApi from "../../../apis/posts";
-import Sidebar from "../../commons/Sidebar";
-
 const List = () => {
+  const { t } = useTranslation();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -45,14 +46,13 @@ const List = () => {
       <Sidebar />
       <main className="flex-1 overflow-y-auto px-12 py-10">
         <Typography
-          className="mb-8 text-3xl tracking-tight text-gray-900"
+          className="mb-8 text-4xl font-bold tracking-tight text-gray-900"
           style="h1"
-          weight="bold"
         >
-          Blog posts
+          {t("posts.title")}
         </Typography>
         {either(isNil, isEmpty)(posts) ? (
-          <NoData title="You have not created any posts yet." />
+          <NoData title={t("posts.empty")} />
         ) : (
           <div className="divide-y divide-gray-200">
             {posts.map(post => (

@@ -13,8 +13,12 @@ const alias = {
   stream: require.resolve("stream-browserify"),
   apis: absolutePath("src/apis"),
   common: absolutePath("src/common"),
+  constants: absolutePath("src/constants"),
   components: absolutePath("src/components"),
+  utils: absolutePath("src/utils"),
   assets: absolutePath("../assets"),
+  neetoui: "@bigbinary/neetoui",
+  neetoicons: "@bigbinary/neeto-icons",
 };
 
 export { alias };

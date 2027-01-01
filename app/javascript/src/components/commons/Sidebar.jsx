@@ -1,7 +1,7 @@
 import React from "react";
 
-import { Book, List as ListIcon } from "@bigbinary/neeto-icons";
-import { Avatar } from "@bigbinary/neetoui";
+import { Book, List as ListIcon } from "neetoicons";
+import { Avatar } from "neetoui";
 import { NavLink } from "react-router-dom";
 
 import routes from "../../routes";
