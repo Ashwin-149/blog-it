@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
 
-import { Tag, Typography } from "@bigbinary/neetoui";
-import { isNil, isEmpty, either } from "ramda";
+import postsApi from "apis/posts";
+import Sidebar from "components/commons/Sidebar";
+import { NoData, Spinner, Typography } from "neetoui";
+import { either, isEmpty, isNil } from "ramda";
+import { useTranslation } from "react-i18next";
 
 import Item from "./Item";
 
-import postsApi from "../../../apis/posts";
-import NavBar from "../../Navbar";
-
 const List = () => {
+  const { t } = useTranslation();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,9 +19,9 @@ const List = () => {
         data: { posts },
       } = await postsApi.fetch();
       setPosts(posts);
-      setLoading(false);
     } catch (error) {
       logger.error(error);
+    } finally {
       setLoading(false);
     }
   };
@@ -31,41 +32,29 @@ const List = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-canvas">
-        <Typography className="text-ink-secondary" style="body1">
-          Loading...
-        </Typography>
+      <div className="flex h-screen w-screen overflow-hidden bg-white">
+        <Sidebar />
+        <div className="flex flex-1 items-center justify-center">
+          <Spinner />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-canvas">
-      <NavBar />
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between">
-          <Typography
-            className="text-3xl text-ink-primary"
-            style="h1"
-            weight="bold"
-          >
-            Blogs
-          </Typography>
-          <Tag
-            className="rounded-full border-0 bg-badge-bg px-3 py-1 text-xs font-medium text-badge-text"
-            label={`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
-            style="success"
-          />
-        </div>
+    <div className="flex h-screen w-screen overflow-hidden bg-white">
+      <Sidebar />
+      <main className="flex-1 overflow-y-auto px-12 py-10">
+        <Typography
+          className="mb-8 text-4xl font-bold tracking-tight text-gray-900"
+          style="h1"
+        >
+          {t("posts.title")}
+        </Typography>
         {either(isNil, isEmpty)(posts) ? (
-          <Typography
-            className="py-10 text-center text-ink-secondary"
-            style="body1"
-          >
-            You have not created any posts yet.
-          </Typography>
+          <NoData title={t("posts.empty")} />
         ) : (
-          <div className="flex flex-col space-y-4">
+          <div className="divide-y divide-gray-200">
             {posts.map(post => (
               <Item key={post.id} {...post} />
             ))}
