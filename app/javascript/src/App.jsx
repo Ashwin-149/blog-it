@@ -7,12 +7,14 @@ import {
   Switch,
   BrowserRouter as Router,
 } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
 
 import List from "./components/Posts/List";
 import routes from "./routes";
 
 const App = () => (
   <Router>
+    <ToastContainer />
     <Switch>
       <Route exact component={List} path={routes.home} />
       <Redirect exact from={routes.root} to={routes.home} />
