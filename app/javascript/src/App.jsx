@@ -1,5 +1,6 @@
 import React from "react";
 
+import Create from "components/Posts/Create";
 import {
   Redirect,
   Route,
@@ -15,6 +16,7 @@ const App = () => (
     <Switch>
       <Route exact component={List} path={routes.home} />
       <Redirect exact from={routes.root} to={routes.home} />
+      <Route exact component={Create} path={routes.new_post} />
     </Switch>
   </Router>
 );

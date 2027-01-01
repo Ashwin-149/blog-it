@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import postsApi from "apis/posts";
 import Sidebar from "components/commons/Sidebar";
-import { NoData, Spinner, Typography } from "neetoui";
+import { Button, NoData, Spinner, Typography } from "neetoui";
 import { either, isEmpty, isNil } from "ramda";
 import { useTranslation } from "react-i18next";
 
@@ -45,12 +45,21 @@ const List = () => {
     <div className="flex h-screen w-screen overflow-hidden bg-white">
       <Sidebar />
       <main className="flex-1 overflow-y-auto px-12 py-10">
-        <Typography
-          className="mb-8 text-4xl font-bold tracking-tight text-gray-900"
-          style="h1"
-        >
-          {t("posts.title")}
-        </Typography>
+        <div className="mb-8 flex items-center justify-between">
+          <Typography
+            className="text-4xl tracking-tight text-gray-900"
+            style="h1"
+            weight="bold"
+          >
+            {t("posts.title")}
+          </Typography>
+          <Button
+            className="bg-black text-white hover:bg-gray-900"
+            label={t("posts.addNew")}
+            style="primary"
+            to="/posts/new"
+          />
+        </div>
         {either(isNil, isEmpty)(posts) ? (
           <NoData title={t("posts.empty")} />
         ) : (
