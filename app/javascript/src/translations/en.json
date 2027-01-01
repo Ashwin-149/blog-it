@@ -2,13 +2,18 @@
   "posts": {
     "title": "Blog posts",
     "empty": "You have not created any posts yet.",
+    "addNew": "Add new blog post",
+    "create": {
+      "title": "New blog post"
+    },
     "form": {
       "titleLabel": "Title",
-      "titlePlaceholder": "Enter post title",
       "descriptionLabel": "Description",
-      "descriptionPlaceholder": "Enter post description",
+      "titlePlaceholder": "Enter title",
+      "descriptionPlaceholder": "Enter description",
       "submit": "Publish",
       "update": "Update",
+      "cancel": "Cancel",
       "validations": {
         "titleRequired": "Title is required",
         "titleMax": "Title cannot exceed 125 characters",

@@ -2,6 +2,7 @@ import i18n from "common/i18n";
 import * as yup from "yup";
 
 export const MAX_TITLE_LENGTH = 125;
+export const MAX_DESCRIPTION_LENGTH = 1000;
 
 export const INITIAL_VALUES = {
   title: "",
