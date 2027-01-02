@@ -1,7 +1,10 @@
 const routes = {
   root: "/",
   home: "/home",
-  new_post: "/posts/new",
+  posts: {
+    show: "/posts/:slug",
+    new: "/posts/new",
+  },
 };
 
 export default routes;

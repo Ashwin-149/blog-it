@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import postsApi from "apis/posts";
 import Sidebar from "components/commons/Sidebar";
 import logger from "js-logger";
-import { PageLoader, Typography } from "neetoui";
+import { Spinner, Typography } from "neetoui";
 import { useParams } from "react-router-dom";
 
 const Show = () => {
@@ -33,7 +33,7 @@ const Show = () => {
       <div className="flex h-screen w-screen overflow-hidden bg-white">
         <Sidebar />
         <main className="flex flex-1 items-center justify-center">
-          <PageLoader />
+          <Spinner />
         </main>
       </div>
     );
@@ -42,8 +42,8 @@ const Show = () => {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-white">
       <Sidebar />
-      <main className="flex-1 overflow-y-auto px-12 py-10">
-        <div className="max-w-4xl">
+      <main className="flex-1 overflow-y-auto px-20 py-10">
+        <div className="max-w-full pr-20">
           <Typography
             className="mb-6 text-4xl tracking-tight text-gray-900"
             style="h1"

@@ -1,6 +1,5 @@
 import React from "react";
 
-import Create from "components/Posts/Create";
 import {
   Redirect,
   Route,
@@ -9,7 +8,9 @@ import {
 } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 
+import Create from "./components/Posts/Create";
 import List from "./components/Posts/List";
+import Show from "./components/Posts/Show";
 import routes from "./routes";
 
 const App = () => (
@@ -18,7 +19,8 @@ const App = () => (
     <Switch>
       <Route exact component={List} path={routes.home} />
       <Redirect exact from={routes.root} to={routes.home} />
-      <Route exact component={Create} path={routes.new_post} />
+      <Route exact component={Create} path={routes.posts.new} />
+      <Route exact component={Show} path={routes.posts.show} />
     </Switch>
   </Router>
 );
